@@ -1,7 +1,11 @@
 import mongoose, { model } from "mongoose";
 
 const ownerSchema = mongoose.Schema({
-    fullname: String,
+    fullname: {
+        type: String,
+        minLength: 3,
+        trim: true,
+    },
     email: String,
     password: String,
     products:{
@@ -12,4 +16,5 @@ const ownerSchema = mongoose.Schema({
     picture: String
 })
 
-export const Owner = mongoose.model("Owner",ownerSchema)
+const Owner = mongoose.model("Owner",ownerSchema)
+export default Owner
