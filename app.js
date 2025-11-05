@@ -3,7 +3,10 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 import cookieParser from 'cookie-parser';
-
+import { DB } from './config/mongoose-connection.config.js';
+import ownersRouter from './routes/ownersRouter.js'
+import usersRouter from './routes/usersRouter.js'
+import productsRouter from './routes/productsRouter.js'
 
 const app = express();
 const port = 3000;
@@ -18,9 +21,9 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use(cookieParser());
 
 
-app.get('/', (req, res) => {
-  res.send('Hello Yasir!')
-})
+app.use("/owners", ownersRouter)
+app.use("/users", usersRouter)
+app.use("/products", productsRouter)
 
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`)

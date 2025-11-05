@@ -1,7 +1,5 @@
 import mongoose, { model } from "mongoose";
 
-mongoose.connect("mongodb://127.0.0.1.27017/miniProject2")
-
 const userSchema = mongoose.Schema({
     fullname: String,
     email: String,
