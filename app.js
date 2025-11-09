@@ -8,6 +8,7 @@ import ownersRouter from './routes/ownersRouter.js'
 import usersRouter from './routes/usersRouter.js'
 import productsRouter from './routes/productsRouter.js'
 
+
 const app = express();
 const port = 3000;
 
@@ -24,6 +25,11 @@ app.use(cookieParser());
 app.use("/owners", ownersRouter)
 app.use("/users", usersRouter)
 app.use("/products", productsRouter)
+
+app.get("/", (req, res) => {
+  res.render("index", { error: "" });
+});
+
 
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`)
