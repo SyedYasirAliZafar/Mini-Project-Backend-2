@@ -7,6 +7,7 @@ import { DB } from './config/mongoose-connection.config.js';
 import ownersRouter from './routes/ownersRouter.js'
 import usersRouter from './routes/usersRouter.js'
 import productsRouter from './routes/productsRouter.js'
+import indexRouter from './routes/indexRouter.js'
 import dotenv from 'dotenv';
 
 dotenv.config()
@@ -24,13 +25,11 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use(cookieParser());
 
 
+app.use("/", indexRouter);
 app.use("/owners", ownersRouter)
 app.use("/users", usersRouter)
 app.use("/products", productsRouter)
 
-app.get("/", (req, res) => {
-  res.render("index", { error: "" });
-});
 
 
 app.listen(port, () => {

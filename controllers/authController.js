@@ -53,4 +53,10 @@ const loginUser = async (req, res) => {
   }
 }
 
+const logoutUser = async (req, res) =>{
+    res.clearCookie("token")
+    req.flash("Success", "You have logged out successfully")
+    res.redirect("/")
+}
+
 export {registerUser, loginUser}
