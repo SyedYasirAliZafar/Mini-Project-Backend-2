@@ -7,7 +7,9 @@ import { DB } from './config/mongoose-connection.config.js';
 import ownersRouter from './routes/ownersRouter.js'
 import usersRouter from './routes/usersRouter.js'
 import productsRouter from './routes/productsRouter.js'
+import dotenv from 'dotenv';
 
+dotenv.config()
 
 const app = express();
 const port = 3000;
