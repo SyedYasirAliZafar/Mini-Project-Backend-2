@@ -10,7 +10,7 @@ const productSchema = mongoose.Schema({
         default: 0
     },
     price: Number,
-    image: String
+    image: Buffer
 })
 
 const Product = mongoose.model("Product",productSchema)
