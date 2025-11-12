@@ -3,10 +3,6 @@ import Owner from "../models/owner.model.js";
 
 const router = express.Router();
 
-// ✅ Basic test route
-router.get("/", (req, res) => {
-  res.send("Owners route working ✅");
-});
 
 // ✅ Only allow creation in development
 if (process.env.NODE_ENV === "development") {
@@ -35,5 +31,14 @@ if (process.env.NODE_ENV === "development") {
     }
   });
 }
+
+router.get("/admin", (req, res) => {
+  const error = req.flash('error');
+    const success = req.flash('success');
+    res.render('createproducts', { error, success });
+});
+
+
+
 
 export default router;

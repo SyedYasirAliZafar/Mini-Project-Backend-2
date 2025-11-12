@@ -31,32 +31,42 @@ const registerUser = async (req, res) => {
 };
 
 const loginUser = async (req, res) => {
- try {
+  try {
     const { email, password } = req.body;
 
     const user = await User.findOne({ email });
-    if (!user) return res.status(400).send("Email or Password is incorrect");
+    if (!user) {
+      req.flash("error", "Email or password is incorrect ❌");
+      return res.redirect("/"); // redirect back to login page
+    }
 
     bcrypt.compare(password, user.password, (err, result) => {
-      if (err) return res.status(500).send("Server error");
+      if (err) {
+        req.flash("error", "Server error, please try again later");
+        return res.redirect("/");
+      }
 
       if (result) {
         const token = generateToken(user);
         res.cookie("token", token);
-        return res.send("Login successful ✅");
+        req.flash("success", "Login successful ✅");
+        return res.redirect("/shop");
       } else {
-        return res.status(400).send("Email or Password is incorrect");
+        req.flash("error", "Email or password is incorrect ❌");
+        return res.redirect("/");
       }
     });
   } catch (error) {
-    res.status(500).send(error.message);
+    req.flash("error", "Something went wrong: " + error.message);
+    res.redirect("/");
   }
-}
+};
+
 
 const logoutUser = async (req, res) =>{
     res.clearCookie("token")
-    req.flash("Success", "You have logged out successfully")
+    req.flash("success", "You have logged out successfully")
     res.redirect("/")
 }
 
-export {registerUser, loginUser}
+export {registerUser, loginUser, logoutUser}
